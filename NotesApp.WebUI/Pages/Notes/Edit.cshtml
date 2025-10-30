@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model NotesApp.WebUI.Pages.Notes.EditModel
+@{
+    ViewData["Title"] = "Edit Note";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Edit Note</h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">Back to list</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post" novalidate>
+            <input type="hidden" asp-for="Note.Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Note.Text" class="form-label"></label>
+                <textarea asp-for="Note.Text" class="form-control" rows="6" placeholder="Update your note..."></textarea>
+                <span asp-validation-for="Note.Text" class="text-danger"></span>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-page="Index" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update</button>
+            </div>
+        </form>
+    </div>
+</div>

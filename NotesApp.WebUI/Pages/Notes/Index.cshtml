@@ -1,0 +1,52 @@
+@page
+@model NotesApp.WebUI.Pages.Notes.IndexModel
+@{
+    ViewData["Title"] = "Notes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">My Notes</h1>
+    <a asp-page="Create" class="btn btn-primary">
+        + New Note
+    </a>
+  </div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        @if (!Model.Notes.Any())
+        {
+            <div class="p-4">
+                <div class="alert alert-info mb-0">No notes yet. Click "New Note" to create your first one.</div>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:10%">Id</th>
+                            <th style="width:50%">Text</th>
+                            <th style="width:25%">Created At</th>
+                            <th style="width:15%" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var note in Model.Notes)
+                        {
+                            <tr>
+                                <td>@note.Id</td>
+                                <td class="text-break" style="white-space: pre-wrap;">@note.Text</td>
+                                <td>@note.CreatedAt.ToLocalTime()</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-primary" asp-page="Edit" asp-route-id="@note.Id">Edit</a>
+                                    <a class="btn btn-sm btn-outline-danger ms-1" asp-page="Delete" asp-route-id="@note.Id">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
